@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>Forex Signal Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">FOREX PATTERN ANALYZER</p>
+        <h1>Trading Dashboard</h1>
+        <p class="sub">Your experimental signal monitor</p>
+      </div>
+      <span class="status"><i></i> Demo</span>
+    </header>
+
+    <section class="panel">
+      <div class="section-head">
+        <div><h2>Market scan</h2><p>Analyze a completed candle</p></div>
+        <span id="timeframe" class="tag">1min</span>
+      </div>
+      <div class="scan-controls">
+        <select id="pair" aria-label="Currency pair">
+          <option value="EUR/USD">EUR/USD</option>
+          <option value="GBP/USD">GBP/USD</option>
+        </select>
+        <button id="scanBtn">Scan market</button>
+      </div>
+      <p id="scanStatus" class="hint">Choose a pair and press Scan market.</p>
+      <div id="signalCard" class="signal-card empty">
+        <span class="signal-label">LATEST SIGNAL</span>
+        <strong id="signal">—</strong>
+        <p id="pattern">No scan yet</p>
+        <div class="signal-meta">
+          <span>Price <b id="price">—</b></span>
+          <span>Candle <b id="candleTime">—</b></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat"><span>Total signals</span><strong id="total">0</strong></article>
+      <article class="stat"><span>BUY</span><strong id="buy">0</strong></article>
+      <article class="stat"><span>SELL</span><strong id="sell">0</strong></article>
+      <article class="stat"><span>WAIT</span><strong id="wait">0</strong></article>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><div><h2>Experiment results</h2><p>Based on your saved CSV records</p></div></div>
+      <div class="result-row">
+        <div><span>Wins</span><strong id="wins">0</strong></div>
+        <div><span>Losses</span><strong id="losses">0</strong></div>
+        <div><span>Pending</span><strong id="pending">0</strong></div>
+        <div><span>Win rate</span><strong id="winRate">Not available</strong></div>
+      </div>
+      <p class="hint" id="statsNote">Only completed WIN/LOSS records count toward win rate.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><div><h2>Recent signal history</h2><p>Latest saved records</p></div><button id="refreshBtn" class="secondary">Refresh</button></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Pair</th><th>Signal</th><th>Pattern</th><th>Outcome</th></tr></thead>
+          <tbody id="history"><tr><td colspan="4" class="empty-cell">No saved signals yet.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>For testing and education only. Signals are not financial advice and do not guarantee results. Check the market independently.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
