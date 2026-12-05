@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-API_KEY = os.getenv("TWELVE_DATA_API_KEY")
+API_KEY = os.getenv("ec7946e88e0a4fef8c06916a629d3fba")
 
 BASE_URL = "https://api.twelvedata.com/time_series"
 
